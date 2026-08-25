@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # 🎮 Gaming Telemetry & Monetization Analytics: Cohort Retention & A/B Experimentation
+=======
+# 🎮 Gaming Player Retention & Monetization A/B Analytics
+>>>>>>> 3f3bf76b09782ad3e1969b6f3487b9ccab9f69a7
 
 ## 1. Project Overview & Business Scenario
 This project analyzes player lifecycle dynamics and in-game monetization performance for a free-to-play mobile gaming title. The objective is to evaluate long-term player retention through cohort analysis and assess the financial and behavioral impact of a major pricing/offer structure change introduced via an A/B test.
@@ -26,6 +30,7 @@ The analysis operates on three core telemetry datasets:
 
 ## 4. Data Processing & Pipeline Architecture
 
+<<<<<<< HEAD
 The end-to-end data workflow follows modern analytics engineering standards:
 * **Raw Storage:** Google Cloud Storage (Bucket ingestion for large CSV files).
 * **Data Warehouse (SQL):** Google BigQuery for timestamp normalization, cohort offset calculations, and metric aggregation.
@@ -86,3 +91,13 @@ The end-to-end data workflow follows modern analytics engineering standards:
 * `notebooks/01_player_retention_ab_testing.ipynb`: End-to-end Python EDA, segmentation logic, and statistical hypothesis testing.
 * `scripts/01_cohort_retention.sql`: Production-ready BigQuery SQL script for cohort matrix generation.
 * `README.md`: Comprehensive business case study documentation.
+=======
+```text
+├── data/
+│   ├── processed/          # Aggregated CSV tables prepared for Power BI
+│   └── raw/ (ignored)      # Raw telemetry datasets
+├── notebooks/
+│   └── 01_player_retention_ab_testing.ipynb  # Statistical hypothesis testing & EDA
+├── scripts/                # SQL queries & ETL transformations
+└── README.md
+>>>>>>> 3f3bf76b09782ad3e1969b6f3487b9ccab9f69a7
