@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 # 🎮 Gaming Telemetry & Monetization Analytics: Cohort Retention & A/B Experimentation
-=======
-# 🎮 Gaming Player Retention & Monetization A/B Analytics
->>>>>>> 3f3bf76b09782ad3e1969b6f3487b9ccab9f69a7
 
 ## 1. Project Overview & Business Scenario
 This project analyzes player lifecycle dynamics and in-game monetization performance for a free-to-play mobile gaming title. The objective is to evaluate long-term player retention through cohort analysis and assess the financial and behavioral impact of a major pricing/offer structure change introduced via an A/B test.
