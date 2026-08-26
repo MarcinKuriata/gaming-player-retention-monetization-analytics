@@ -26,7 +26,6 @@ The analysis operates on three core telemetry datasets:
 
 ## 4. Data Processing & Pipeline Architecture
 
-<<<<<<< HEAD
 The end-to-end data workflow follows modern analytics engineering standards:
 * **Raw Storage:** Google Cloud Storage (Bucket ingestion for large CSV files).
 * **Data Warehouse (SQL):** Google BigQuery for timestamp normalization, cohort offset calculations, and metric aggregation.
@@ -73,27 +72,55 @@ The end-to-end data workflow follows modern analytics engineering standards:
 
 ---
 
-## 7. Business Recommendations & Product Strategy
-1. **Do Not Roll Out Variant B Globally as a Direct Replacement:** Purely replacing accessible starter bundles with high-tier packs damages the top-of-funnel monetization conversion.
-2. **Hybrid Monetization Strategy:** Retain low-barrier microtransactions ($200–$400) for introductory conversions while packaging the premium items ($2,000–$4,000) as progressive late-game milestone offers.
-3. **Cohort Activation Interventions:** Because D1 retention stabilizes near 2.0% and D7 near 5.8%, onboarding tutorials and push notifications should prioritize first-week progression hooks before offering premium bundles.
+## 7. Power BI Dashboards & Visualizations
+
+Interactive executive reporting designed in Microsoft Power BI (Dark UI), connecting pricing experiment metrics with cohort retention behavior:
+
+### Page 1: Monetization & A/B Pricing Experiment
+![Monetization & A/B Testing](gamelytics-gaming-bi-analytics/assets/01_monetization_ab_testing_dashboard.png)
+
+### Page 2: Player Lifecycle & Cohort Retention
+![Cohort Retention Analytics](gamelytics-gaming-bi-analytics/assets/02_cohort_retention_analytics.png)
+
+* **Interactive File:** [`gamelytics-ab-testing-retention.pbix`](gamelytics-gaming-bi-analytics/gamelytics-ab-testing-retention.pbix)
+* **Executive PDF Report:** [`gamelytics-executive-report.pdf`](gamelytics-gaming-bi-analytics/gamelytics-executive-report.pdf)
 
 ---
 
-## 8. Repository Structure
+## 8. Business Findings & Strategic Recommendations
 
-* `data/processed/`: Clean, aggregated tables prepared for Power BI.
-* `data/raw/`: Local directory for source CSV telemetry datasets (excluded via `.gitignore`).
-* `notebooks/01_player_retention_ab_testing.ipynb`: End-to-end Python EDA, segmentation logic, and statistical hypothesis testing.
-* `scripts/01_cohort_retention.sql`: Production-ready BigQuery SQL script for cohort matrix generation.
+### Key Insights
+* **A/B Test Outcome:** Variant B increased total revenue by **+5.4%** (+$280K) and lifted ARPPU by **+12.8%** ($3,004 vs $2,664), mainly by consolidating paying players into higher $2k–$4k tiers.
+* **Conversion Drop:** However, Variant B caused a statistically significant drop in payer conversion from **0.95% to 0.89%** ($p < 0.05$). Removing entry-level items under $1,000 made it harder for new players to make their first purchase.
+* **Cohort Retention:** Retention stabilizes around **2.0% on D1**, **5.8% on D7**, and **2.8% on D30**. The drop in September 2020 reflects incomplete 30-day lifecycle data (right-censoring) rather than a churn spike.
+
+### Product Next Steps
+1. **Adopt a Hybrid Pricing Model:** Do not roll out Variant B as-is. Keep the higher-tier $2k–$4k packages from Variant B, but re-introduce entry-level starter packs ($5–$20) from Variant A to protect player conversion elasticity.
+2. **Focus on Early Activation (D1–D7):** Optimize onboarding tutorials and first-week progression hooks to secure player engagement before presenting higher-priced paywalls.
+
+---
+
+## 9. Repository Structure
+
+* `data/processed/`: Cleaned aggregate tables prepared for Power BI.
+* `gamelytics-gaming-bi-analytics/`: Interactive Power BI `.pbix` model, high-resolution dashboard assets, and executive PDF report.
+* `notebooks/01_player_retention_ab_testing.ipynb`: Python exploratory data analysis (EDA) and statistical hypothesis testing ($\chi^2$, Welch's t-test, Mann-Whitney U).
+* `scripts/01_cohort_retention.sql`: BigQuery SQL script building the monthly $D_0–D_{30}$ cohort retention matrix.
+* `scripts/02_ab_monetization_segmentation.sql`: BigQuery SQL script computing A/B test summary KPIs (ARPU, ARPPU, CR%) and player spending tiers.
 * `README.md`: Comprehensive business case study documentation.
-=======
+
 ```text
 ├── data/
-│   ├── processed/          # Aggregated CSV tables prepared for Power BI
-│   └── raw/ (ignored)      # Raw telemetry datasets
+│   └── processed/                              # Aggregated CSV tables prepared for Power BI
+├── gamelytics-gaming-bi-analytics/
+│   ├── assets/
+│   │   ├── 01_monetization_ab_testing_dashboard.png
+│   │   └── 02_cohort_retention_analytics.png
+│   ├── gamelytics-ab-testing-retention.pbix   # Power BI interactive report
+│   └── gamelytics-executive-report.pdf       # Exported executive PDF report
 ├── notebooks/
 │   └── 01_player_retention_ab_testing.ipynb  # Statistical hypothesis testing & EDA
-├── scripts/                # SQL queries & ETL transformations
-└── README.md
->>>>>>> 3f3bf76b09782ad3e1969b6f3487b9ccab9f69a7
+├── scripts/
+│   ├── 01_cohort_retention.sql               # BigQuery SQL for cohort matrix calculations
+│   └── 02_ab_monetization_segmentation.sql   # BigQuery SQL for A/B metrics & segmentation
+└── README.md                                 # Full project documentation
