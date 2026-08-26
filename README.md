@@ -111,12 +111,12 @@ Interactive executive reporting designed in Microsoft Power BI (Dark UI), connec
 
 ```text
 ├── data/
-│   └── processed/                              # Aggregated CSV tables prepared for Power BI
+│   └── processed/                            # Aggregated CSV tables prepared for Power BI
 ├── gamelytics-gaming-bi-analytics/
 │   ├── assets/
 │   │   ├── 01_monetization_ab_testing_dashboard.png
 │   │   └── 02_cohort_retention_analytics.png
-│   ├── gamelytics-ab-testing-retention.pbix   # Power BI interactive report
+│   ├── gamelytics-ab-testing-retention.pbix  # Power BI interactive report
 │   └── gamelytics-executive-report.pdf       # Exported executive PDF report
 ├── notebooks/
 │   └── 01_player_retention_ab_testing.ipynb  # Statistical hypothesis testing & EDA
