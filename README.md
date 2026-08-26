@@ -68,7 +68,7 @@ The end-to-end data workflow follows modern analytics engineering standards:
 
 ### B. Behavioral Insights & Distribution Anomalies
 * **Paywall Friction in Variant B:** The test variant eliminated low-cost microtransactions ($200–$400), converting solely at a higher pricing threshold ($2,000–$4,000). While this boosted median payer spend and overall ARPPU, it created entry barriers, resulting in a statistically significant drop in paying player conversion.
-* **Super Whale Variance in Variant A:** Group A included extreme outlier "Super Whale" spenders (up to $37,433 per user), which created substantial variance among paying players ($\text{std} = \$9,049.04$). This high variance widened the confidence intervals and prevented the nominal ARPU increase in Group B from reaching statistical significance in Welch's t-test ($p = 0.5330$).
+* **Super Whale Variance in Variant A:** Group A included a small cluster of extreme outlier "Super Whale" spenders (up to $37,433 per user). This created high variance among paying users (standard deviation of $9,049), which widened confidence intervals and prevented the nominal ARPU gain in Group B from reaching statistical significance ($p = 0.5330$).
 
 ---
 
